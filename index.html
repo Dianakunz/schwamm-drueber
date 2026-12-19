@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.17.1 vom 22.11.2026 -->
+<!-- Schwamm drüber, Version 1.17.2 vom 19.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.17.1 vom 22.11.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.17.2 vom 19.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -446,7 +446,7 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <li><b>Nächster Termin:</b> ab dem Erledigungstag oder nach festem Rhythmus.</li>
 <li><b>Bevorzugter Wochentag:</b> der nächste Termin rutscht auf den nächstgelegenen passenden Tag.</li>
 <li><b>Saison:</b> außerhalb der Saison ruht die Aufgabe (ganz unten in der Liste).</li>
-<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Mit „erstmals beim“ legst du mehrere im Wechsel.</li>
+<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Steht im Namen eines Zusatzes „(nur März bis September)“, erscheint er nur in diesen Monaten. Mit „erstmals beim“ legst du mehrere im Wechsel.</li>
 </ul>
 <h4>Abhaken</h4>
 <ul>
@@ -1037,11 +1037,17 @@ function keepWin(a,b,na){
   return addIv(na,diff(a,b),'Tage');
 }
 function rememberWin(){pA=$('#f-date').value;pB=$('#f-bis').value;}
+function extraInSeason(x,ref){
+  const m=/nur (\S+) bis (\S+?)\)/.exec(x.text||'');if(!m)return true;
+  const a=MONK.indexOf(m[1]),b=MONK.indexOf(m[2]);if(a<0||b<0)return true;
+  const mo=new Date((ref||today())+'T12:00:00').getMonth();
+  return a<=b?(mo>=a&&mo<=b):(mo>=a||mo<=b);
+}
 function dueExtras(t){
   let base=[];
   if(t.extras&&t.extras.length){
     const next=state.history.filter(h=>h.taskId===t.id).length+1;
-    base=t.extras.filter(x=>{const k=x.ab||x.alle;return x.alle>=2&&next>=k&&(next-k)%x.alle===0;}).map(x=>x.text);
+    base=t.extras.filter(x=>extraInSeason(x,t.faellig)&&(()=>{const k=x.ab||x.alle;return x.alle>=2&&next>=k&&(next-k)%x.alle===0;})()).map(x=>x.text);
   }
   return base.concat((t.nachholen||[]).filter(x=>!base.includes(x)));
 }
