@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.17.3 vom 27.12.2026 -->
+<!-- Schwamm drüber, Version 1.17.4 vom 27.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.17.3 vom 27.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.17.4 vom 27.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -451,7 +451,7 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <h4>Abhaken</h4>
 <ul>
 <li>„Erledigt“ trägt die Aufgabe heute ein und berechnet den nächsten Termin. Mit „Rückgängig“ unten nimmst du es sofort zurück.</li>
-<li>Hast du eine Aufgabe früher erledigt, als sie fällig war (z. B. am Sonntag statt am Samstag danach), tippst du trotzdem auf „Erledigt“. Der Termin, der noch vor dir lag, fällt dann weg, und der nächste kommt erst im normalen Abstand danach.</li>
+<li>Hast du eine Aufgabe früher erledigt, als sie fällig war (z. B. am Sonntag statt am Samstag danach), tippst du trotzdem auf „Erledigt“. Die App fragt dann, ob das Erledigen den kommenden Termin „ersetzen“ soll (der nächste kommt erst im normalen Abstand danach) oder ob du nur einträgst, dass du heute etwas getan hast, und der Termin bleibt. Das passt z. B. nach einem Urlaub, wenn ein Termin ausgefallen ist und du ihn nachholst.</li>
 <li>Bei seltenen Aufgaben, die viel zu früh abgehakt werden, fragt die App nach.</li>
 <li>Hat die Aufgabe einen fälligen Zusatz, wählst du aus, was du gemacht hast. Was du abwählst, kommt beim nächsten Mal wieder.</li>
 <li>Vergessen abzuhaken: unter „Bearbeiten“ steht „Als erledigt eintragen“ mit Datum. In der Historie korrigierst du ein Datum oder löschst einen Eintrag, die Aufgabe wird dann wiederhergestellt.</li>
@@ -655,9 +655,9 @@ function dueInfo(t){
   if(t.typ==='wiederkehrend')txt+=', '+freq(t.n,t.einheit);
   return [txt,cls];
 }
-let askCb=null;
-function askConfirm(msg,cb,yes){$('#ask-msg').textContent=msg;$('#ask-yes').textContent=yes||'OK';$('#ask-no').style.display='';askCb=cb;$('#ask').showModal();}
-function askInfo(msg){$('#ask-msg').textContent=msg;$('#ask-yes').textContent='OK';$('#ask-no').style.display='none';askCb=null;$('#ask').showModal();}
+let askCb=null,askNoCb=null,doneMode=null;
+function askConfirm(msg,cb,yes,noLabel,noCb){$('#ask-msg').textContent=msg;$('#ask-yes').textContent=yes||'OK';$('#ask-no').textContent=noLabel||'Abbrechen';$('#ask-no').style.display='';askCb=cb;askNoCb=noCb||null;$('#ask').showModal();}
+function askInfo(msg){$('#ask-msg').textContent=msg;$('#ask-yes').textContent='OK';$('#ask-no').style.display='none';askCb=null;askNoCb=null;$('#ask').showModal();}
 const MONK=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function inSeason(t,d){
   const z=t.saison;if(!z)return true;
@@ -909,7 +909,7 @@ function shiftWin(t){
   };
   do{t.faellig=step(t.faellig,'start');t.bis=step(t.bis,'end');}while(t.faellig<=today());
 }
-function finishTask(t,d){
+function finishTask(t,d,replace){
   if(t.typ==='einmalig'){t.erledigt=true;return;}
   if(t.typ!=='wiederkehrend')return;
   const oldF=t.faellig,hadOrig=!!t.orig;
@@ -938,7 +938,7 @@ function finishTask(t,d){
     }
   };
   post();
-  if(!hadOrig&&!t.bis&&oldF&&oldF>d&&t.faellig&&t.faellig<=oldF&&t.modus!=='raster'){
+  if(replace&&!hadOrig&&!t.bis&&oldF&&oldF>d&&t.faellig&&t.faellig<=oldF&&t.modus!=='raster'){
     do{t.faellig=addIv(t.faellig,t.n,t.einheit);}while(t.faellig<=oldF);
     post();
   }
@@ -955,8 +955,8 @@ function recordDone(t,d,only){
   const ex=dueExtras(t),done=only?ex.filter(x=>only.includes(x)):ex,skip=ex.filter(x=>!done.includes(x));
   const prev={faellig:t.faellig||null,bis:t.bis||null,orig:t.orig||null,erledigt:!!t.erledigt,nachholen:t.nachholen||[]};
   state.history.push({id:uid(),taskId:t.id,name:t.name,icon:t.icon,bereich:t.bereich,datum:d,extra:done.join(', '),skip:skip,prev:prev});
-  finishTask(t,d);
-  t.nachholen=skip;
+  if(doneMode!=='keep')finishTask(t,d,doneMode==='replace');
+  t.nachholen=skip;doneMode=null;
   save();render();
   toast('„'+t.name+'“ erledigt'+(d!==today()?' am '+fmt(d):'')+(done.length?' (mit '+done.join(', ')+')':'')+(skip.length?', '+skip.join(', ')+' kommt wieder':''),true);
 }
@@ -972,8 +972,16 @@ function startDone(t,d){
 function markDone(id){
   const t=state.tasks.find(x=>x.id===id);if(!t)return;
   const e=earlyDays(t);
-  if(e>0){askConfirm('„'+t.name+'“ ist erst am '+fmt(t.faellig)+' fällig (in '+e+' Tagen). Wirklich schon jetzt als erledigt eintragen?',()=>startDone(t,today()),'Ja, erledigt');return;}
-  startDone(t,today());
+  const go=()=>{
+    doneMode=null;
+    if(t.typ==='wiederkehrend'&&!t.bis&&t.faellig&&t.faellig>today()){
+      askConfirm('„'+t.name+'“ ist erst am '+fmt(t.faellig)+' fällig. Soll das Erledigen heute diesen Termin ersetzen? Oder trägst du nur ein, dass du heute etwas getan hast (z. B. statt eines ausgefallenen Termins), und der Termin am '+fmt(t.faellig)+' bleibt?',()=>{doneMode='replace';startDone(t,today());},'Termin ersetzen','Nur eintragen, Termin bleibt',()=>{doneMode='keep';startDone(t,today());});
+      return;
+    }
+    startDone(t,today());
+  };
+  if(e>0){askConfirm('„'+t.name+'“ ist erst am '+fmt(t.faellig)+' fällig (in '+e+' Tagen). Wirklich schon jetzt als erledigt eintragen?',go,'Ja, erledigt');return;}
+  go();
 }
 function isLatest(e){const same=state.history.filter(h=>h.taskId===e.taskId);return same.length>0&&same[same.length-1].id===e.id;}
 function restoreTask(e){
@@ -1916,7 +1924,7 @@ $('#xd-ok').onclick=()=>{
   $('#xd').close();recordDone(xdT,xdD,only);
 };
 $('#ask-yes').onclick=()=>{const cb=askCb;askCb=null;$('#ask').close();if(cb)cb();};
-$('#ask-no').onclick=()=>{askCb=null;$('#ask').close();};
+$('#ask-no').onclick=()=>{const c=askNoCb;askCb=null;askNoCb=null;$('#ask').close();if(c)c();};
 $('#f-done').onclick=()=>{
   const d=$('#f-donedate').value,t=state.tasks.find(x=>x.id===editId);
   if(!t||!d||d>today())return;
