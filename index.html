@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.17.4 vom 27.12.2026 -->
+<!-- Schwamm drüber, Version 1.18 vom 27.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.17.4 vom 27.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.18 vom 27.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -459,7 +459,7 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <h4>Verschieben und Bearbeiten</h4>
 <ul>
 <li>„Verschieben“ (oder Tippen auf einen Balken im Reiter Jahr): nur dieses Mal oder mit dem Rhythmus.</li>
-<li>„Diesmal auslassen“ überspringt einen Termin, ohne ihn als erledigt zu zählen.</li>
+<li>„Diesmal auslassen“ (auf der Karte oder im Fenster „Verschieben“) überspringt einen Termin, ohne ihn als erledigt zu zählen.</li>
 <li>„Bearbeiten“ ändert alle Einstellungen einer Aufgabe und löscht sie.</li>
 </ul>
 <h4>Ansichten im Haus und im Garten</h4>
@@ -740,7 +740,7 @@ function card(t,k){
   const ort=ortText(t);
   const [txt,cls]=dueInfo(t);
   const ex=dueExtras(t),lz=t.typ!=='ohne'?lastDone(t.id):null;
-  return '<article class="card '+k+'"><div class="ic">'+esc(iconFor(t))+'</div><div class="tx"><b>'+esc(t.name)+'</b><span class="where">'+esc(ort)+'</span><span class="'+cls+'">'+esc(txt)+'</span>'+(ex.length?'<span class="ex">Diesmal zusätzlich: '+esc(ex.join(', '))+'</span>':'')+(lz?'<span class="lz">zuletzt '+ago(lz)+'</span>':'')+(tipIdsFor(t).length?'<span class="lz"><button type="button" class="link" data-tip="'+t.id+'">💡 Tipps dazu</button></span>':'')+'</div><div class="acts"><button class="done" data-done="'+t.id+'">Erledigt</button><div class="sec">'+(t.faellig?'<button class="mini" data-move="'+t.id+'">Verschieben</button>':'')+'<button class="mini mute" data-edit="'+t.id+'">Bearbeiten</button></div></div></article>';
+  return '<article class="card '+k+'"><div class="ic">'+esc(iconFor(t))+'</div><div class="tx"><b>'+esc(t.name)+'</b><span class="where">'+esc(ort)+'</span><span class="'+cls+'">'+esc(txt)+'</span>'+(ex.length?'<span class="ex">Diesmal zusätzlich: '+esc(ex.join(', '))+'</span>':'')+(lz?'<span class="lz">zuletzt '+ago(lz)+'</span>':'')+(tipIdsFor(t).length?'<span class="lz"><button type="button" class="link" data-tip="'+t.id+'">💡 Tipps dazu</button></span>':'')+'</div><div class="acts"><button class="done" data-done="'+t.id+'">Erledigt</button><div class="sec">'+(t.faellig?'<button class="mini" data-move="'+t.id+'">Verschieben</button>':'')+'<button class="mini mute" data-edit="'+t.id+'">Bearbeiten</button></div>'+(t.typ==='wiederkehrend'&&t.faellig&&!(t.bis&&t.bis>=t.faellig)?'<div class="sec"><button class="mini mute" data-skip="'+t.id+'">Diesmal auslassen</button></div>':'')+'</div></article>';
 }
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function ago(d){
@@ -1005,6 +1005,8 @@ $('#toast-undo').onclick=()=>{if(undoSnap){state=JSON.parse(undoSnap);undoSnap=n
 function onTaskClick(e){
   const tp=e.target.closest('[data-tip]');
   if(tp){openTipFor(tp.dataset.tip);return;}
+  const sk=e.target.closest('[data-skip]');
+  if(sk){skipTask(sk.dataset.skip);return;}
   const d=e.target.closest('[data-done]');
   if(d){markDone(d.dataset.done);return;}
   const m=e.target.closest('[data-move]');
@@ -1271,15 +1273,16 @@ $('#mv-a').onchange=()=>{
 };
 $('#mv-b').onchange=()=>{mvPB=$('#mv-b').value;};
 $('#mv-cancel').onclick=()=>$('#mv').close();
-$('#mv-skip').onclick=()=>{
-  const t=state.tasks.find(x=>x.id===mvId);if(!t)return;
+function skipTask(id,fromDlg){
+  const t=state.tasks.find(x=>x.id===id);if(!t)return;
   askConfirm('„'+t.name+'“ diesmal auslassen? Der nächste Termin richtet sich nach dem Rhythmus, die Aufgabe wird nicht als erledigt gezählt.',()=>{
     undoSnap=JSON.stringify(state);
-    finishTask(t,today());
-    save();render();$('#mv').close();
+    finishTask(t,today(),true);
+    save();render();if(fromDlg)$('#mv').close();
     toast('„'+t.name+'“ ausgelassen',true);
   },'Auslassen');
-};
+}
+$('#mv-skip').onclick=()=>skipTask(mvId,true);
 let abPV='',abPB='';
 function openAbs(){
   const T=today(),B=addIv(T,7,'Tage');
