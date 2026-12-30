@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.18 vom 27.12.2026 -->
+<!-- Schwamm drüber, Version 1.18.1 vom 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.18 vom 27.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.18.1 vom 30.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -1068,7 +1068,7 @@ function dueExtras(t){
     const next=state.history.filter(h=>h.taskId===t.id).length+1;
     base=t.extras.filter(x=>extraInSeason(x,t.faellig)&&(()=>{const k=x.ab||x.alle;return x.alle>=2&&next>=k&&(next-k)%x.alle===0;})()).map(x=>x.text);
   }
-  return base.concat((t.nachholen||[]).filter(x=>!base.includes(x)));
+  return base.concat((t.nachholen||[]).filter(x=>!base.includes(x)&&extraInSeason({text:x},t.faellig)));
 }
 function addExRow(t,n,k){
   const d=document.createElement('div');d.className='exitem';
