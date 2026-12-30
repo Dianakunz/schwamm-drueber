@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.19.1 vom 30.12.2026 -->
+<!-- Schwamm drüber, Version 1.19.2 vom 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19.1 vom 30.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19.2 vom 30.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -1823,11 +1823,26 @@ const TIPPS=[
 ["ZDFheute: Auto-Check für den Winter","https://www.zdfheute.de/ratgeber/auto-tipps-winter-reifen-ganjahresreifen-batterie-frost-100.html"]
 ],
 1
+],
+[
+"bw",
+"Balkon",
+"Balkon und Terrasse winterfest machen: Ideenliste",
+"Auch das ist eine Sammlung zum Aussuchen, nicht zum Abhaken:\n• Möbel und Textilien reinholen oder mit Schutzhüllen abdecken. Lackierte Möbel gehören ins Trockene.\n• Alles abräumen, was nicht fest verankert ist, damit Wind und Sturm nichts umwerfen.\n• Empfindliche Topfpflanzen, die keinen Frost vertragen, ins Haus oder an einen frostfreien Platz stellen.\n• Winterharte Pflanzen einpacken, z. B. mit Jutesack oder Vlies, und die Verpackung bei milderem Wetter lüften.\n• Pflanzen von altem Laub befreien. Die Zeit im Winterquartier möglichst kurz halten: nicht zu früh rein, nicht zu spät raus.\n• Den leeren Balkon fegen und den Boden gründlich reinigen.",
+[
+["Bosch: Balkon winterfest machen","https://www.bosch-home.com/de/bosch-erleben/magazin/haushaltstipps/balkon-winterfest-machen"],
+["OBI: Balkon winterfest machen","https://www.obi.de/magazin/garten/balkon/balkon-winterfest-machen"],
+["immowelt: Terrasse, Balkon und Garten wetterfest machen","https://www.immowelt.de/ratgeber/news/terrasse-balkon-und-garten-wetterfest-machen-die-5-besten-tipps"],
+["Utopia: Balkon im Winter","https://utopia.de/ratgeber/balkon-im-winter-diese-3-dinge-solltest-du-tun_772468/"],
+["web.de: Garten und Balkon winterfest","https://web.de/magazine/ratgeber/haus-garten/garten-balkon-winterfest-33241334"],
+["Wohnglück: Balkonpflanzen winterfest machen","https://wohnglueck.de/artikel/balkonpflanzen-winterfest-machen-5-tipps-im-herbst-15664"]
+],
+1
 ]
 ];
-const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Auto", "Sicherheit", "Sonstiges"];
+const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Auto", "Balkon", "Sicherheit", "Sonstiges"];
 let tpKat='Alle',tpEdit=null,tpOnly=null;
-const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']],[/auto winterfest/,['aw']]];
+const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']],[/auto winterfest/,['aw']],[/balkon oder terrasse winterfest/,['bw']]];
 function tipIdsFor(t){
   const n=(t.name+' '+(t.extras||[]).map(x=>x.text||x).join(' ')).toLowerCase(),ids=[];
   TIPPREGELN.forEach(r=>{if(r[0].test(n))r[1].forEach(i=>{if(!ids.includes(i))ids.push(i);});});
