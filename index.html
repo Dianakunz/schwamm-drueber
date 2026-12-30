@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.18.1 vom 30.12.2026 -->
+<!-- Schwamm drüber, Version 1.19 vom 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.18.1 vom 30.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19 vom 30.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -389,7 +389,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
     <div class="srow"><select id="f-sv"></select><select id="f-sb"></select></div>
     <p class="hint">Außerhalb der Saison ruht die Aufgabe: Sie steht dann ganz unten unter „Außerhalb der Saison“, erscheint nicht in den Erinnerungen und in der Jahresübersicht, und der nächste Termin springt auf den Saisonbeginn.</p></div>
   <div id="f-exwrap"><div class="lbl">Zusätze (optional)</div>
-    <p class="hint">Arbeiten, die nur bei jedem x-ten Erledigen anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Auf der Karte steht dann „Diesmal zusätzlich“. Mehrere Zusätze lassen sich über „erstmals beim“ im Wechsel legen.</p>
+    <p class="hint">Arbeiten, die nur bei jedem x-ten Erledigen anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Auf der Karte steht dann „Diesmal zusätzlich“. Mehrere Zusätze lassen sich über „erstmals beim“ im Wechsel legen. „Jedes 1. Mal“ heißt: bei jedem Erledigen, so wird der Zusatz zu einer Checkliste.</p>
     <div id="f-extras"></div>
     <button type="button" id="f-exadd" class="mini">+ Zusatz hinzufügen</button></div>
   <label>Notiz<textarea id="f-note" rows="2" maxlength="300"></textarea></label>
@@ -446,7 +446,7 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <li><b>Nächster Termin:</b> ab dem Erledigungstag oder nach festem Rhythmus.</li>
 <li><b>Bevorzugter Wochentag:</b> der nächste Termin rutscht auf den nächstgelegenen passenden Tag.</li>
 <li><b>Saison:</b> außerhalb der Saison ruht die Aufgabe (ganz unten in der Liste).</li>
-<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Steht im Namen eines Zusatzes „(nur März bis September)“, erscheint er nur in diesen Monaten. Mit „erstmals beim“ legst du mehrere im Wechsel.</li>
+<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Steht im Namen eines Zusatzes „(nur März bis September)“, erscheint er nur in diesen Monaten. Mit „erstmals beim“ legst du mehrere im Wechsel. Mit „jedes 1. Mal“ steht ein Zusatz bei jedem Erledigen auf der Karte, so entsteht eine Checkliste: Beim Abhaken wählst du ab, was du diesmal nicht gemacht hast, und es kommt beim nächsten Mal wieder.</li>
 </ul>
 <h4>Abhaken</h4>
 <ul>
@@ -574,8 +574,7 @@ const KATALOG=[
 ['Einfahrt sauber machen','R',W,6,'Monate',4,'Im Frühjahr kehren oder abspritzen, im Herbst Laub entfernen. Trockenen Tag wählen.'],
 ['Balkon oder Terrasse gründlich reinigen','R',W,12,'Monate',4,'Im Frühjahr Boden, Geländer und Möbel abschrubben, Abläufe freimachen und Pflanzgefäße vorbereiten.'],
 ['Balkon oder Terrasse winterfest machen','R',W,12,'Monate',10,'Im Herbst Laub und Schmutz entfernen, Abläufe freihalten, Möbel und Polster einlagern oder abdecken, Wasseranschlüsse außen entleeren.'],
-['Auto-Check (Öl, Reifendruck, Scheibenwasser)','R',W,1,'Monate',0,'Einmal im Monat Ölstand und Reifendruck laut Betriebsanleitung prüfen und Scheibenwasser bei Bedarf auffüllen. Der ADAC empfiehlt, den Reifendruck sogar alle zwei Wochen zu kontrollieren; stelle den Rhythmus dann entsprechend kürzer. Der Zusatz „Innen und außen waschen“ erscheint etwa alle 3 Monate.',null,[['Auto innen und außen waschen',3]]],
-['Hauptuntersuchung (TÜV) fürs Auto','R',W,24,'Monate',0,'Bei Pkw ist die erste Hauptuntersuchung drei Jahre nach der Erstzulassung fällig, danach alle zwei Jahre. Den Termin findest du auf der Prüfplakette am hinteren Kennzeichen. Trage ihn als festen Termin ein: Der nächste richtet sich nach dem Fälligkeitsdatum, nicht nach dem Tag der Prüfung.'],
+['Auto-Check','R',W,1,'Monate',0,'Checkliste für die Zusätze: Ölstand (bei kaltem Motor, auf ebenem Boden) und Reifendruck (laut Betriebsanleitung) stehen jedes Mal auf der Karte, Scheibenwischwasser, Beleuchtung und Waschen seltener. Beim Abhaken wählst du ab, was du diesmal nicht gemacht hast, es kommt beim nächsten Mal wieder. Der ADAC empfiehlt, den Reifendruck alle zwei Wochen zu kontrollieren; trägst du ihn zwischendurch beim Tanken ein, wähle beim Erledigen „Nur eintragen, Termin bleibt“. Im Herbst kommt das Laub aus dem Wasserkasten hinzu, vor dem Winter lohnt sich ein Blick auf die Wischerblätter.',null,[['Ölstand prüfen (Motor kalt)',1],['Reifendruck prüfen',1],['Scheibenwischwasser auffüllen',3],['Beleuchtung prüfen',3],['Auto innen und außen waschen',3],['Laub aus Wasserkasten und Motorraum entfernen (nur Oktober bis Dezember)',1],['Wischerblätter prüfen (nur Oktober bis November)',1]]],['Hauptuntersuchung (TÜV) fürs Auto','R',W,24,'Monate',0,'Bei Pkw ist die erste Hauptuntersuchung drei Jahre nach der Erstzulassung fällig, danach alle zwei Jahre. Den Termin findest du auf der Prüfplakette am hinteren Kennzeichen. Trage ihn als festen Termin ein: Der nächste richtet sich nach dem Fälligkeitsdatum, nicht nach dem Tag der Prüfung.'],
 ['Reifen wechseln (Sommer-/Winterreifen)','R',W,6,'Monate',10,'Im Herbst auf Winterreifen, im Frühjahr zurück auf Sommerreifen; Faustregel: von Oktober bis Ostern. In Deutschland gilt die Winterreifenpflicht bei winterlichen Straßenverhältnissen, nicht nach festem Datum. Beim Wechsel Profiltiefe und Alter der Reifen prüfen (gesetzlich mindestens 1,6 mm Profil).'],
 ['Verbandskasten im Auto prüfen','R',W,12,'Monate',0,'Einmal im Jahr das Haltbarkeitsdatum der Inhalte (Pflaster, Verbandsmaterial) kontrollieren und Abgelaufenes oder Fehlendes ersetzen. Ein Verbandskasten muss im Auto mitgeführt werden.'],
 ['Auto winterfest machen','R',W,12,'Monate',10,'Im Herbst Frostschutz ins Scheibenwasser füllen sowie Eiskratzer und Abdeckung ins Auto legen.'],
@@ -1066,17 +1065,17 @@ function dueExtras(t){
   let base=[];
   if(t.extras&&t.extras.length){
     const next=state.history.filter(h=>h.taskId===t.id).length+1;
-    base=t.extras.filter(x=>extraInSeason(x,t.faellig)&&(()=>{const k=x.ab||x.alle;return x.alle>=2&&next>=k&&(next-k)%x.alle===0;})()).map(x=>x.text);
+    base=t.extras.filter(x=>extraInSeason(x,t.faellig)&&(()=>{const k=x.ab||x.alle;return x.alle>=1&&next>=k&&(next-k)%x.alle===0;})()).map(x=>x.text);
   }
   return base.concat((t.nachholen||[]).filter(x=>!base.includes(x)&&extraInSeason({text:x},t.faellig)));
 }
 function addExRow(t,n,k){
   const d=document.createElement('div');d.className='exitem';
-  d.innerHTML='<div class="exrow"><input class="ex-t" maxlength="60" placeholder="z. B. Entkalken"><button type="button" class="mini mute ex-x" aria-label="Zusatz entfernen">✕</button></div><div class="exrow"><span>jedes</span><input class="ex-n" type="number" min="2" max="99"><span>. Mal, erstmals beim</span><input class="ex-k" type="number" min="1" max="99"><span>. Mal</span></div>';
+  d.innerHTML='<div class="exrow"><input class="ex-t" maxlength="60" placeholder="z. B. Entkalken"><button type="button" class="mini mute ex-x" aria-label="Zusatz entfernen">✕</button></div><div class="exrow"><span>jedes</span><input class="ex-n" type="number" min="1" max="99"><span>. Mal, erstmals beim</span><input class="ex-k" type="number" min="1" max="99"><span>. Mal</span></div>';
   d.querySelector('.ex-t').value=t||'';d.querySelector('.ex-n').value=n||4;d.querySelector('.ex-k').value=k||n||4;
   $('#f-extras').appendChild(d);
 }
-function readEx(){return [...document.querySelectorAll('#f-extras .exitem')].map(r=>{const n=Math.max(2,parseInt(r.querySelector('.ex-n').value,10)||2),k=Math.max(1,parseInt(r.querySelector('.ex-k').value,10)||n);return {text:r.querySelector('.ex-t').value.trim(),alle:n,ab:k===n?null:k};}).filter(x=>x.text);}
+function readEx(){return [...document.querySelectorAll('#f-extras .exitem')].map(r=>{const n=Math.max(1,parseInt(r.querySelector('.ex-n').value,10)||2),k=Math.max(1,parseInt(r.querySelector('.ex-k').value,10)||n);return {text:r.querySelector('.ex-t').value.trim(),alle:n,ab:k===n?null:k};}).filter(x=>x.text);}
 function protoTask(i){
   const k=KATALOG[i],o=k[2]===O,win=k[5]?windowFor(k[5]):[null,null];
   return {name:k[0],bereich:BK[k[1]],unter:k[7]||null,typ:k[2],n:o?null:k[3],einheit:o?null:k[4],faellig:o?null:win[0],bis:o?null:win[1],modus:o?null:(RASTER.includes(k[0])?'raster':'erledigung'),saison:k[9]?{von:k[9][0],bis:k[9][1]}:null,tipp:k[6],extras:(k[8]||[]).map(x=>({text:x[0],alle:x[1],ab:x[2]||null}))};
