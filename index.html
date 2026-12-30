@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.19.2 vom 30.12.2026 -->
+<!-- Schwamm drüber, Version 1.20 vom 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19.2 vom 30.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.20 vom 30.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -533,10 +533,10 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <li>Das ist keine Sicherung: Mit „Sicherung laden“ ersetzt du alle Daten, mit „Plan einlesen“ kommen nur Aufgaben dazu.</li>
 </ul>`;
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-10 60 62)"><rect x="14" y="32" width="92" height="58" rx="14" fill="#f2c230"/><path d="M14 72H106V76A14 14 0 0 1 92 90H28A14 14 0 0 1 14 76Z" fill="#2e9d6f"/><ellipse cx="36" cy="50" rx="6" ry="4.5" fill="#d6a21a"/><ellipse cx="64" cy="46" rx="7" ry="5" fill="#d6a21a"/><ellipse cx="88" cy="56" rx="5" ry="4" fill="#d6a21a"/><ellipse cx="52" cy="62" rx="4.5" ry="3.5" fill="#d6a21a"/></g><circle cx="98" cy="24" r="10" fill="#d7f0ee" stroke="#1f6f66" stroke-width="3"/><circle cx="114" cy="44" r="5" fill="#d7f0ee" stroke="#1f6f66" stroke-width="3"/><circle cx="80" cy="12" r="5" fill="#d7f0ee" stroke="#1f6f66" stroke-width="3"/></svg>';
-const GRUND=['Saugen','Wischen','Staub wischen','Küche putzen','Bad putzen','Wäsche waschen','Einkaufen','Bettwäsche wechseln','Handtücher wechseln','Mülleimer reinigen','Blumen gießen','Lichtschalter und Türgriffe desinfizieren','Couch absaugen','Spülmaschine reinigen','Waschmaschine reinigen','Küchenabzug saubermachen','Staubsauger reinigen','Wasserkocher entkalken','Küchenvorräte überprüfen und aussortieren','Fenster putzen','Hauseingang reinigen','Rasen mähen','Rasen düngen','Bäume und Sträucher schneiden','Gartenmöbel winterfest machen','Wasserleitungen im Garten winterfest machen','Gartengeräte reinigen und pflegen'];
+const GRUND=['Saugen','Wischen','Staub wischen','Küche putzen','Bad putzen','Wäsche waschen','Einkaufen','Bettwäsche wechseln','Handtücher wechseln','Mülleimer reinigen','Pflanzen prüfen und bei Bedarf gießen','Lichtschalter und Türgriffe desinfizieren','Couch absaugen','Spülmaschine reinigen','Waschmaschine reinigen','Küchenabzug saubermachen','Staubsauger reinigen','Wasserkocher entkalken','Küchenvorräte überprüfen und aussortieren','Fenster putzen','Hauseingang reinigen','Rasen mähen','Rasen düngen','Bäume und Sträucher schneiden','Gartenmöbel winterfest machen','Wasserleitungen im Garten winterfest machen','Gartengeräte reinigen und pflegen'];
 const ALT={'Wohnbereich':'Im Haus','Haus außen':'Rund ums Haus','Außenanlagen':'Garten'};
 const BICON={'Im Haus':'🏠','Keller und Nebengebäude':'📦','Rund ums Haus':'🏡','Garten':'🌳'};
-const ICONMAP=[['verbandskasten','💊'],['reifen wechseln','🚗'],['hauptuntersuchung','🚗'],['balkon oder terrasse winterfest','❄️'],['auto ','🚗'],['auto-','🚗'],['schnee','⛄'],['terrasse','☀️'],['winterfest','❄️'],['frostempfindliche','❄️'],['herbst abräumen','🍂'],['gartenmöbel','🪑'],['wasserleitung','🚰'],['gartengeräte','🛠️'],['kübelpflanzen','🪴'],['gewächshaus','🏡'],['hochbeet','🥕'],['beete','🥕'],['beerensträucher','🫐'],['erdbeer','🍓'],['obstbäume','🍎'],['kompost','♻️'],['hecke','🌲'],['kräuter','🌿'],['rasen','🌱'],['vertikutieren','🧹'],['düngen','🌾'],['bettwäsche','🛏️'],['couch','🛋️'],['kissen','🛋️'],['waschmaschine','🧺'],['wäsche','🧺'],['handtüch','🧺'],['vorhänge','🧺'],['esstisch','🍽️'],['spülmaschine','🧼'],['kaffee','☕'],['milchsystem','☕'],['wasserkocher','🫖'],['backofen','🔥'],['mikrowelle','🔥'],['airfryer','🔥'],['abzug','💨'],['vorräte','🥫'],['küche','🍴'],['bad','🛁'],['fenster','🪟'],['spiegel','🪞'],['blume','🌷'],['einkauf','🛒'],['mülleimer','🗑️'],['rauchmelder','🔔'],['heizung','🌡️'],['apotheke','💊'],['dachrinne','🏠'],['hauseingang','🚪'],['einfahrt','🚪'],['unkraut','🌿'],['baum','🌳'],['bäume','🌳'],['garage','🚗'],['werkstatt','🔧'],['schuppen','🏚️'],['licht','🧴'],['schränke','🗄️'],['schrank','🗄️'],['fußleiste','🪶'],['staub wischen','🪶'],['wisch','🧽'],['staubsauger','🌀'],['staub','🪶'],['saug','🧹'],['keller','📦']];
+const ICONMAP=[['pflanzen prüfen','🌷'],['verbandskasten','💊'],['reifen wechseln','🚗'],['hauptuntersuchung','🚗'],['balkon oder terrasse winterfest','❄️'],['auto ','🚗'],['auto-','🚗'],['schnee','⛄'],['terrasse','☀️'],['winterfest','❄️'],['frostempfindliche','❄️'],['herbst abräumen','🍂'],['gartenmöbel','🪑'],['wasserleitung','🚰'],['gartengeräte','🛠️'],['kübelpflanzen','🪴'],['gewächshaus','🏡'],['hochbeet','🥕'],['beete','🥕'],['beerensträucher','🫐'],['erdbeer','🍓'],['obstbäume','🍎'],['kompost','♻️'],['hecke','🌲'],['kräuter','🌿'],['rasen','🌱'],['vertikutieren','🧹'],['düngen','🌾'],['bettwäsche','🛏️'],['couch','🛋️'],['kissen','🛋️'],['waschmaschine','🧺'],['wäsche','🧺'],['handtüch','🧺'],['vorhänge','🧺'],['esstisch','🍽️'],['spülmaschine','🧼'],['kaffee','☕'],['milchsystem','☕'],['wasserkocher','🫖'],['backofen','🔥'],['mikrowelle','🔥'],['airfryer','🔥'],['abzug','💨'],['vorräte','🥫'],['küche','🍴'],['bad','🛁'],['fenster','🪟'],['spiegel','🪞'],['blume','🌷'],['einkauf','🛒'],['mülleimer','🗑️'],['rauchmelder','🔔'],['heizung','🌡️'],['apotheke','💊'],['dachrinne','🏠'],['hauseingang','🚪'],['einfahrt','🚪'],['unkraut','🌿'],['baum','🌳'],['bäume','🌳'],['garage','🚗'],['werkstatt','🔧'],['schuppen','🏚️'],['licht','🧴'],['schränke','🗄️'],['schrank','🗄️'],['fußleiste','🪶'],['staub wischen','🪶'],['wisch','🧽'],['staubsauger','🌀'],['staub','🪶'],['saug','🧹'],['keller','📦']];
 /* Vorschlagsliste: [Name, Bereich, Art, n, Einheit, Startmonat des guten Zeitfensters (0 = egal), Tipp] */
 const W='wiederkehrend',O='ohne';
 const KATALOG=[
@@ -547,7 +547,7 @@ const KATALOG=[
 ['Bad putzen','H',W,1,'Wochen',0,'Wöchentlich. Duschwand und Armaturen nach dem Duschen abziehen gegen Kalk. Den Duschkopf etwa monatlich entkalken, den Abfluss etwa alle 2 Monate reinigen.',null,[['Duschkopf und Armaturen entkalken',4],['Abfluss reinigen',8,6]]],
 ['Wäsche waschen','H',W,1,'Wochen',0,'Je nach Haushalt 1 bis 3 Mal pro Woche. Volle Maschinen sparen Energie.'],
 ['Einkaufen','H',W,1,'Wochen',0,'Einmal pro Woche mit Einkaufsliste, Vorräte vorher kurz prüfen.'],
-['Blumen gießen','H',W,1,'Wochen',0,'Bei vielen Pflanzen reicht einmal pro Woche, durstige Pflanzen öfter. Fingerprobe: oben trocken heißt gießen. Am besten morgens. In der Wachstumszeit (März bis September) etwa alle 4 Wochen düngen.',null,[['Pflanzen düngen (nur März bis September)',4]]],
+['Pflanzen prüfen und bei Bedarf gießen','H',W,1,'Wochen',0,'Einmal pro Woche nachsehen, nicht automatisch gießen: Mit dem Finger 1 bis 2 cm in die Erde fühlen, nur bei trockener Erde gießen. Staunässe schadet den meisten Zimmerpflanzen mehr als etwas Trockenheit. Im Winter brauchen die meisten Pflanzen weniger Wasser. In der Wachstumszeit (März bis September) etwa alle 4 Wochen düngen.',null,[['Pflanzen düngen (nur März bis September)',4]]],
 ['Spiegel putzen','H',W,2,'Wochen',0,'Alle 1 bis 2 Wochen mit Mikrofasertuch, dann ohne Streifen.'],
 ['Lichtschalter und Türgriffe desinfizieren','H',W,1,'Monate',0,'Einmal im Monat reicht meist, in der Erkältungszeit alle 2 Wochen.'],
 ['Bettwäsche wechseln','H',W,2,'Wochen',0,'Alle 2 Wochen, im Sommer oder bei starkem Schwitzen wöchentlich. Mit 60 Grad waschen. Etwa alle 8 Wochen die Matratze absaugen und lüften.',null,[['Matratze absaugen und lüften',4]]],
@@ -1838,11 +1838,27 @@ const TIPPS=[
 ["Wohnglück: Balkonpflanzen winterfest machen","https://wohnglueck.de/artikel/balkonpflanzen-winterfest-machen-5-tipps-im-herbst-15664"]
 ],
 1
+],
+[
+"gw",
+"Pflanzen",
+"Gießen: lieber nach Fingerprobe als nach Kalender",
+"Zimmerpflanzen werden häufiger zu viel als zu wenig gegossen. Faustregeln:\n• Fingerprobe: Den Finger 1 bis 2 cm in die Erde stecken. Ist es dort trocken, kann gegossen werden, sonst nicht. Die Oberfläche trocknet oft früher ab als die Erde darunter.\n• Staunässe vermeiden: Steht das Wasser in der Erde, können die Wurzeln faulen. Töpfe brauchen Abflusslöcher.\n• Im Winter weniger gießen, weil die Pflanzen weniger wachsen.\n• Warnzeichen für zu viel Wasser: welke oder gelbe Blätter trotz feuchter Erde, fauliger Geruch, Schimmel an Erde oder Topfrand.\n• Weiße Flecken auf der Erde sind nicht immer Schimmel, es kann auch Kalk aus hartem Gießwasser sein. Schimmel entsteht meist durch Staunässe und vor allem im Winter.\n• Wie viel Wasser eine Pflanze braucht, hängt stark von der Art ab: Kakteen und Sukkulenten brauchen deutlich weniger als Pflanzen mit dünnen, großen Blättern. Dafür lohnen sich getrennte Aufgaben mit eigenem Rhythmus.",
+[
+["selbst.de: Zimmerpflanzen pflegen","https://www.selbst.de/zimmerpflanzen-pflege-nach-dem-winter-55583.html"],
+["t-online: Zimmerpflanzen Pflege","https://www.t-online.de/heim-garten/deko/id_46213714/zimmerpflanzen-tipps-zur-pflege-und-zum-duengen.html"],
+["toom: Pflanzen richtig gießen","https://toom.de/selbermachen/garten-freizeit/pflanzen/kuebel-und-zimmerpflanzen/pflanzen-richtig-giessen/"],
+["Gartenjournal: Blumenerde zu nass","https://www.gartenjournal.net/blumenerde-zu-nass-was-tun"],
+["Wohnglück: Pflanzenpflege Tipps","https://wohnglueck.de/artikel/pflanzen-pflege-10-tipps-zimmerpflanzen-29557"],
+["toom: Schimmel auf der Blumenerde","https://toom.de/selbermachen/garten-freizeit/gartenpflege/nuetzlinge-schaedlinge/blumenerde-schimmel/"],
+["Öko-Test: Zimmerpflanzen im Winter gießen","https://www.oekotest.de/bauen-wohnen/zimmerpflanzen-im-winter-wie-oft-sollte-ich-sie-giessen_14145_1.html"]
+],
+1
 ]
 ];
-const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Auto", "Balkon", "Sicherheit", "Sonstiges"];
+const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Auto", "Balkon", "Pflanzen", "Sicherheit", "Sonstiges"];
 let tpKat='Alle',tpEdit=null,tpOnly=null;
-const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']],[/auto winterfest/,['aw']],[/balkon oder terrasse winterfest/,['bw']]];
+const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']],[/auto winterfest/,['aw']],[/balkon oder terrasse winterfest/,['bw']],[/pflanzen prüfen|blumen gießen/,['gw']]];
 function tipIdsFor(t){
   const n=(t.name+' '+(t.extras||[]).map(x=>x.text||x).join(' ')).toLowerCase(),ids=[];
   TIPPREGELN.forEach(r=>{if(r[0].test(n))r[1].forEach(i=>{if(!ids.includes(i))ids.push(i);});});
