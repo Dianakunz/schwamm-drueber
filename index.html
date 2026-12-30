@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.19 vom 30.12.2026 -->
+<!-- Schwamm drüber, Version 1.19.1 vom 30.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19 vom 30.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.19.1 vom 30.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -1810,11 +1810,24 @@ const TIPPS=[
 ]
 ],
 1
+],
+[
+"aw",
+"Auto",
+"Auto winterfest machen: Ideenliste",
+"Das ist eine Sammlung zum Aussuchen, nicht zum Abhaken. Gut vor dem ersten Frost:\n• Winterreifen aufziehen. Der ADAC empfiehlt mindestens 4 mm Profil, gesetzlich vorgeschrieben sind 1,6 mm.\n• Batterie prüfen lassen. Sie ist im Winter die häufigste Pannenursache.\n• Scheibenwischwasser mit Frostschutz auffüllen, damit nichts in Leitungen und Düsen gefriert.\n• Wischerblätter prüfen und bei Schlieren ersetzen. Eine Folie zwischen Scheibe und Wischer hilft gegen Festfrieren.\n• Beleuchtung prüfen, defekte Lampen tauschen.\n• Gummidichtungen an Türen und Kofferraum pflegen (z. B. mit Gummipflegemittel), damit sie nicht festfrieren.\n• Frostschutz im Kühlwasser: Wer regelmäßig zur Inspektion geht, braucht meist nichts zu tun.\n• Ins Auto legen: Eiskratzer, Handfeger, Enteisungsspray für die Türschlösser, Starthilfekabel, Handschuhe.",
+[
+["ADAC: So machen Sie Ihr Auto fit für den Winter","https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/pflege/auto-winterfit/"],
+["ADAC Hessen-Thüringen: Checkliste für die kalte Jahreszeit","https://presse.adac.de/regionalclubs/hessen-thueringen/adac-checkliste-fuer-die-kalte-jahreszeit.html"],
+["HUK: Auto winterfest machen","https://www.huk.de/fahrzeuge/ratgeber/verkehrssicherheit/auto-im-winter.html"],
+["ZDFheute: Auto-Check für den Winter","https://www.zdfheute.de/ratgeber/auto-tipps-winter-reifen-ganjahresreifen-batterie-frost-100.html"]
+],
+1
 ]
 ];
-const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Sicherheit", "Sonstiges"];
+const TKATS=["Entkalken", "Bad", "Küche", "Natron", "Auto", "Sicherheit", "Sonstiges"];
 let tpKat='Alle',tpEdit=null,tpOnly=null;
-const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']]];
+const TIPPREGELN=[[/wasserkocher/,['wk']],[/waschmaschine/,['wm']],[/dusch|bad putzen|armatur/,['gd','nf','ch']],[/küche putzen|backofen|kühlschrank/,['kk','np','fe']],[/abfluss/,['ab']],[/couch|polster|teppich|sofa/,['ng']],[/auto winterfest/,['aw']]];
 function tipIdsFor(t){
   const n=(t.name+' '+(t.extras||[]).map(x=>x.text||x).join(' ')).toLowerCase(),ids=[];
   TIPPREGELN.forEach(r=>{if(r[0].test(n))r[1].forEach(i=>{if(!ids.includes(i))ids.push(i);});});
