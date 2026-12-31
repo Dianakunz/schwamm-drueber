@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Schwamm drüber, Version 1.20.3 vom 31.12.2026 -->
+<!-- Schwamm drüber, Version 1.21 vom 31.12.2026 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -280,7 +280,7 @@ details.opt h4{margin:16px 0 2px;font-size:.95rem}
       <button id="btn-wipe" class="danger">Alle Daten löschen</button>
       <p class="hint">Löscht Aufgaben, Historie und Einstellungen auf diesem Gerät. Speichere vorher eine Sicherung, wenn du etwas behalten willst.</p>
     </details>
-    <p class="hint" style="text-align:center;margin-top:18px">Version 1.20.3 vom 31.12.2026</p>
+    <p class="hint" style="text-align:center;margin-top:18px">Version 1.21 vom 31.12.2026</p>
   </section>
 </main>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
@@ -446,7 +446,7 @@ const HELP_HTML=`<h4>Die Reiter</h4>
 <li><b>Nächster Termin:</b> ab dem Erledigungstag oder nach festem Rhythmus.</li>
 <li><b>Bevorzugter Wochentag:</b> der nächste Termin rutscht auf den nächstgelegenen passenden Tag.</li>
 <li><b>Saison:</b> außerhalb der Saison ruht die Aufgabe (ganz unten in der Liste).</li>
-<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Steht im Namen eines Zusatzes „(nur März bis September)“, erscheint er nur in diesen Monaten. Mit „erstmals beim“ legst du mehrere im Wechsel. Mit „jedes 1. Mal“ steht ein Zusatz bei jedem Erledigen auf der Karte, so entsteht eine Checkliste: Beim Abhaken wählst du ab, was du diesmal nicht gemacht hast, und es kommt beim nächsten Mal wieder.</li>
+<li><b>Zusätze:</b> Arbeiten, die nur bei jedem x-ten Mal anfallen, z. B. Entkalken bei der Reinigung einer Kaffeemaschine. Steht im Namen eines Zusatzes „(nur März bis September)“, erscheint er nur in diesen Monaten. Mit „erstmals beim“ legst du mehrere im Wechsel. Zusätze, die diesmal nicht dran sind, stehen im Fenster beim Abhaken unter „Weitere Zusätze“ und lassen sich anhaken, wenn du sie trotzdem gemacht hast. Mit „jedes 1. Mal“ steht ein Zusatz bei jedem Erledigen auf der Karte, so entsteht eine Checkliste: Beim Abhaken wählst du ab, was du diesmal nicht gemacht hast, und es kommt beim nächsten Mal wieder.</li>
 </ul>
 <h4>Abhaken</h4>
 <ul>
@@ -951,7 +951,7 @@ function earlyDays(t){
 }
 function recordDone(t,d,only){
   undoSnap=JSON.stringify(state);
-  const ex=dueExtras(t),done=only?ex.filter(x=>only.includes(x)):ex,skip=ex.filter(x=>!done.includes(x));
+  const ex=dueExtras(t),all=ex.concat(otherExtras(t,ex)),done=only?all.filter(x=>only.includes(x)):ex,skip=ex.filter(x=>!done.includes(x));
   const prev={faellig:t.faellig||null,bis:t.bis||null,orig:t.orig||null,erledigt:!!t.erledigt,nachholen:t.nachholen||[]};
   state.history.push({id:uid(),taskId:t.id,name:t.name,icon:t.icon,bereich:t.bereich,datum:d,extra:done.join(', '),skip:skip,prev:prev});
   if(doneMode!=='keep')finishTask(t,d,doneMode==='replace');
@@ -960,12 +960,16 @@ function recordDone(t,d,only){
   toast('„'+t.name+'“ erledigt'+(d!==today()?' am '+fmt(d):'')+(done.length?' (mit '+done.join(', ')+')':'')+(skip.length?', '+skip.join(', ')+' kommt wieder':''),true);
 }
 let xdT=null,xdD=null,xdEx=[];
+function otherExtras(t,ex){
+  return (t.extras||[]).filter(x=>x.text&&!ex.includes(x.text)&&extraInSeason(x,t.faellig)).map(x=>x.text);
+}
 function startDone(t,d){
   const ex=dueExtras(t);
   if(!ex.length){recordDone(t,d);return;}
-  xdT=t;xdD=d;xdEx=ex;
+  const oth=otherExtras(t,ex);
+  xdT=t;xdD=d;xdEx=ex.concat(oth);
   $('#xd-title').textContent='Erledigt: '+t.name;
-  $('#xd-list').innerHTML=ex.map((x,i)=>'<label class="chk"><input type="checkbox" checked data-x="'+i+'">'+esc(x)+'</label>').join('');
+  $('#xd-list').innerHTML=ex.map((x,i)=>'<label class="chk"><input type="checkbox" checked data-x="'+i+'">'+esc(x)+'</label>').join('')+(oth.length?'<p class="hint" style="margin-top:10px">Weitere Zusätze, heute nicht geplant. Anhaken, wenn du sie trotzdem gemacht hast:</p>'+oth.map((x,i)=>'<label class="chk"><input type="checkbox" data-x="'+(ex.length+i)+'">'+esc(x)+'</label>').join(''):'');
   $('#xd').showModal();
 }
 function markDone(id){
